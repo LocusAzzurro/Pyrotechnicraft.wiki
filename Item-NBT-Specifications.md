@@ -65,17 +65,18 @@ For a Firework Orb:
 # Homing Array / Homing Array Script
 * **TAG_Byte** `CurrentOption` (only used by Script, sets the property changed with the use action)
 * **TAG_Byte** `TargetType` (entity types eligible for target candidate)
+* **TAG_Byte** `Mode` 
+* **TAG_Byte** `Range` 
+* **TAG_Byte** `Aperture` (only used when in Ranged mode)
 
+## Value Reference
 
-    public static final String CURRENT_OPTION = "CurrentOption";
-    public static final String TARGET_TYPE = "TargetType";
-    public static final String MODE = "Mode";
-    public static final String RANGE = "Range";
-    public static final String APERTURE = "Aperture";
-Target: NONE(0) / HOSTILE(1) / PLAYERS(2) / ALL (BOTH)(3)
-Mode: RANGE(0) / LINE(1) 
-Range: SMALL / NORMAL / LARGE
-RANGE: 5 / 10 / 20 / 40 Blocks
-LINE: 10 / 20 / 40 / 80 Blocks
-Wide: 1 / 3 / 7 / 15 Blocks
-(applies to LINE only)
+Setting values out of range may result in unexcepted behaviors.
+
+|Value|`0`|`1`|`2`|`3`|
+|---|---|---|---|---|
+|`CurrentOption`|`TargetType`|`Mode`|`Range`|`Aperture`|
+|`TargetType`|None|Hostile Mobs|Players|Both|
+|`Mode`|Ranged|Ray|(N/A)|(N/A)|
+|`Range`|Small|Medium|Large|XLarge|
+|`Aperture`|Small|Medium|Large|XLarge|
