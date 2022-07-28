@@ -30,20 +30,29 @@ All color values are stored as packed RGB integer.
 # Explosion Pattern
 * **TAG_List** `Coordinates` (used by 2D and 3D pattern items, refer to the above `ShapeData` tag)
     * (same format as `Coordinates` in `ShapeData`)
-* **TAG_int** `Cost` (Indicates how many items of Firework Mixture is needed to craft a Firework Orb using this pattern. Recommended values are 1 for every 16 spark points in 2D Pattern, and 1 for every 32 spark points in 3D Pattern.)
+* **TAG_Int** `Cost` (Indicates how many items of Firework Mixture is needed to craft a Firework Orb using this pattern. Recommended values are 1 for every 16 spark points in 2D Pattern, and 1 for every 32 spark points in 3D Pattern.)
 
 # Firework Missile
-double Speed
-int FlightTime
-boolean Homing
-int FuseDelay
-int BaseColor
-int PatternColor
-int SparkColor
-int HomingDelay
+* **TAG_Double** `Speed` (flying speed)
+* **TAG_Int** `FlightTime` (flight time in ticks)
+* **TAG_Boolean* `Homing` (is homing mechanic enabled on this missile)
+* **TAG_Int** `FuseDelay` (delay in ticks between explosions when the firework explodes)
+* **TAG_Int** `BaseColor` (the base color of the missile body)
+* **TAG_Int** `PatternColor` (the color of the "stripes" of the missile)
+* **TAG_Int** `SparkColor` (the color of the trailing sparks)
+* **TAG_List** `PayloadList` (the list of explosions of this firework missile)
+    * (every explosion is stored as a **TAG_Compound**, detailed below)
 
-List<Compound> PayloadList [
-{boolean IsCustom, Compound Payload},
-{boolean IsCustom, Compound Payload},
-...
-]
+## Explosion Format
+The Firework Missile supports both Firework Orbs and vanilla Firework Stars, which are stored differently.
+
+For a vanilla Firework Star:
+* **TAG_Compound** (this is the enclosing tag object)
+    * **TAG_Boolean** `IsCustom` (this value is set to `false`)
+    * **TAG_Compound** `Payload` (this compound is the same format as a `Explosion` compound tag found on a Firework Star)
+
+For a Firework Orb:
+* **TAG_Compound** (this is the enclosing tag object)
+    * **TAG_Boolean** `IsCustom` (this value is set to `true`)
+    * **TAG_Compound** `Payload` (this compound is the same format as the root compound tag found on a Firework Orb)
+
