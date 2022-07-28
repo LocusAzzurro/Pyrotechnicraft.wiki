@@ -35,7 +35,7 @@ All color values are stored as packed RGB integer.
 # Firework Missile
 * **TAG_Double** `Speed` (flying speed)
 * **TAG_Int** `FlightTime` (flight time in ticks)
-* **TAG_Boolean* `Homing` (is homing mechanic enabled on this missile)
+* **TAG_Boolean** `Homing` (is homing mechanic enabled on this missile)
 * **TAG_Int** `FuseDelay` (delay in ticks between explosions when the firework explodes)
 * **TAG_Int** `BaseColor` (the base color of the missile body)
 * **TAG_Int** `PatternColor` (the color of the "stripes" of the missile)
@@ -56,3 +56,8 @@ For a Firework Orb:
     * **TAG_Boolean** `IsCustom` (this value is set to `true`)
     * **TAG_Compound** `Payload` (this compound is the same format as the root compound tag found on a Firework Orb)
 
+# Firework Fuse
+* **TAG_Int** `FuseDelay` (the `FuseDelay` attributed to the Firework Missile when this fuse is used in crafting)
+
+# Flicker Stick
+* **TAG_Int** `SparkColor` (the color of sparks emitted when ignited)
