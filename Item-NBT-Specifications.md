@@ -61,3 +61,21 @@ For a Firework Orb:
 
 # Flicker Stick
 * **TAG_Int** `SparkColor` (the color of sparks emitted when ignited)
+
+# Homing Array / Homing Array Script
+* **TAG_Byte** `CurrentOption` (only used by Script, sets the property changed with the use action)
+* **TAG_Byte** `TargetType` (entity types eligible for target candidate)
+
+
+    public static final String CURRENT_OPTION = "CurrentOption";
+    public static final String TARGET_TYPE = "TargetType";
+    public static final String MODE = "Mode";
+    public static final String RANGE = "Range";
+    public static final String APERTURE = "Aperture";
+Target: NONE(0) / HOSTILE(1) / PLAYERS(2) / ALL (BOTH)(3)
+Mode: RANGE(0) / LINE(1) 
+Range: SMALL / NORMAL / LARGE
+RANGE: 5 / 10 / 20 / 40 Blocks
+LINE: 10 / 20 / 40 / 80 Blocks
+Wide: 1 / 3 / 7 / 15 Blocks
+(applies to LINE only)
